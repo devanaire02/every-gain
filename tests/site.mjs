@@ -59,6 +59,12 @@ if (!/\$28\.75K|\$28,750|\$29K/.test(harv)) fail('harvested-loss value is not th
 if (/Give it[\s\S]{0,200}plus a deduction\./.test(dec)) fail('Give it says every gift earns a deduction');
 const low = await p.eval(`(()=>{const o={...state};Object.assign(state,{value:50000,basis:10000,other:0,fs:'S',stateCode:'none'});renderPanel();const t=document.querySelector('#panel').innerText;Object.assign(state,o);renderPanel();return t})()`);
 if (/worth no more than you paid/.test(low)) fail('panel calls a $40K gain "worth no more than you paid"');
+await p.clickSel('#tab-stock [data-dot="3"]'); await sleep(400);
+const qs = await p.eval(`document.querySelector('#tab-stock').innerText`);
+if (!/\$840K/.test(qs) || !/Illinois[^.]*\$178K/.test(qs)) fail('QSBS figure still counts Illinois tax as excluded');
+await p.eval(`go('endings')`); await sleep(300);
+if (await p.eval(`/Illinois follows the federal exclusion/.test(stratDrawer(STRATS.find(s=>s.id==='qsbs')))`)) fail('QSBS card says Illinois follows the federal exclusion');
+await p.eval(`go('stock')`); await sleep(300);
 await p.clickSel('#tab-stock [data-dot="5"]'); await sleep(400);
 const oz = await p.eval(`(()=>{const y=state.year;state.year=2026;render();const t=document.querySelector('#tab-stock').innerText;state.year=y;render();return t})()`);
 if (/old rules end December 31, 2026\. The new rules start with 2027 investments\.$/m.test(oz) || !/180 days/.test(oz)) fail('2026 Opportunity Zone text omits the 2027 window');

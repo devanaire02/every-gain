@@ -33,3 +33,12 @@ test('NUA: taking employer stock out beats rolling it to an IRA when the gain is
   const r = g.nua({ value: 1e6, basis: 1e5, fs: 'MFJ', other: 200000, year: 2026, state: 'none' });
   assert.ok(r.nuaPath < r.iraPath, JSON.stringify(r));
 });
+test('QSBS: Illinois and California tax the excluded gain; New York and no-tax states do not', () => {
+  const o = s => ({ value: 4e6, basis: 4e5, fs: 'MFJ', other: 3e5, year: 2026, state: s, longTerm: true });
+  const il = g.qsbsTax(o('IL'), 3.6e6);
+  assert.equal(il.excluded, 839505); assert.equal(il.stateOwed, 178200);
+  assert.equal(g.qsbsTax(o('CA'), 3.6e6).stateOwed > 0, true);
+  assert.equal(g.qsbsTax(o('NY'), 3.6e6).stateOwed, 0);
+  assert.ok(g.qsbsTax(o('NY'), 3.6e6).excluded > il.excluded); // New York's tax is excluded too
+  assert.equal(g.qsbsTax(o('none'), 3.6e6).stateOwed, 0);
+});

@@ -40,8 +40,11 @@ var CG = {
 /* Set in law and not indexed. State rates: Illinois is the example; California and New York are top rates, for reference. */
 var LAW = {
   niit: { rate: 0.038, MFJ: 250000, S: 200000 },
-  state: { IL: { rate: 0.0495, name: 'Illinois' }, CA: { rate: 0.133, name: 'California (top rate)', ref: true },
-           NY: { rate: 0.109, name: 'New York (top rate)', ref: true }, none: { rate: 0, name: 'No state tax' } }
+  // q1202: does the state follow the federal small business stock exclusion (IRC §1202)?
+  // Illinois decoupled for tax years ending on or after Dec 31, 2026 (35 ILCS 5/203(a)(2)(D-26); IDOR Bulletin FY 2027-01).
+  // California does not allow the exclusion (its own §18152.5 was struck down). New York follows the federal figure.
+  state: { IL: { rate: 0.0495, name: 'Illinois', q1202: false }, CA: { rate: 0.133, name: 'California (top rate)', ref: true, q1202: false },
+           NY: { rate: 0.109, name: 'New York (top rate)', ref: true, q1202: true }, none: { rate: 0, name: 'No state tax', q1202: true } }
 };
 var RATES = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
 /* =========================================================== */

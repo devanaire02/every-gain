@@ -158,8 +158,8 @@ var STRATS = [
     meters: { riskCut: 1, liquidity: 3, control: 5, cost: 5, complexity: 2 },
     how: ['Stock issued after July 4, 2025: 50% excluded after three years, 75% after four, 100% after five, up to a per-issuer cap (indexed from 2027), for companies with gross assets under the year\'s limit when the stock was issued.', 'Older stock: 100% after five years, $10 million cap, $50 million of gross assets.'],
     example: function () { var c = CG[state.year] || CG[2026]; return 'In ' + state.year + ': a cap of ' + short(c.qsbs.cap) + ' per issuer (or ten times your cost, if larger), and gross assets up to ' + short(c.qsbs.assets) + '.'; },
-    watch: ['Must be bought at original issue; many service businesses do not qualify.', 'Illinois follows the federal exclusion; some states do not.'],
-    cite: ['IRC §1202 as amended by P.L. 119-21 §70431', 'Rev. Proc. 2026-35 §3.42'] }
+    watch: ['Must be bought at original issue; many service businesses do not qualify.', 'Illinois taxes the excluded gain from 2026 (35 ILCS 5/203(a)(2)(D-26)), and California has never followed the exclusion; New York does follow it.'],
+    cite: ['IRC §1202 as amended by P.L. 119-21 §70431', 'Rev. Proc. 2026-35 §3.42', 'Illinois Department of Revenue Informational Bulletin FY 2027-01'] }
 ];
 var POINTERS = [
   ['Section 1031', 'Like-kind exchanges are for real estate only; stock does not qualify.', 'IRC §1031(a)'],

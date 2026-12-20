@@ -48,3 +48,11 @@ function nua(o) {
   var iraPath = ordinaryTax(ord + o.value, o.fs, o.year) - ordinaryTax(ord, o.fs, o.year) + (ilFree ? 0 : r * o.value);
   return { nuaPath: basisTax + gainTax, basisTax: basisTax, gainTax: gainTax, iraPath: iraPath };
 }
+
+// Small business stock: the tax a gain of x avoids under §1202, and the state tax still owed where the state
+// does not follow the exclusion. Federal income tax and the 3.8% tax are both excluded (§1411 follows §1202).
+function qsbsTax(o, x) {
+  var r = saleTax(Object.assign({}, o, { value: o.basis + Math.max(0, x) }));
+  var follows = (LAW.state[o.state] || LAW.state.none).q1202;
+  return { excluded: r.fed + (follows ? r.state : 0), stateOwed: follows ? 0 : r.state };
+}

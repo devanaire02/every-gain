@@ -4,6 +4,8 @@
   var dot = 1;
   function g() { return Math.max(0, state.value - state.basis); }
   function capRow() { return CG[state.year] || CG[2027]; }
+  function qsbs() { var x = Math.min(g(), Math.max(capRow().qsbs.cap, 10 * state.basis));
+    return qsbsTax({ value: state.value, basis: state.basis, longTerm: true, other: state.other, fs: state.fs, state: state.stateCode, year: state.year }, x); }
   var DOTS = [
     { at: 0, t: 'Today', s: 'lots and harvesting', head: 'Choose lots, harvest losses',
       n: function () { var big = Math.max(state.value, state.basis + 100000); return short(sale({ value: big }).total - sale({ value: big, basis: state.basis + 100000 }).total); }, // a loss cancels gain at the top of the stack
@@ -18,8 +20,10 @@
       u: 'saved by selling half in December and half in January',
       d: 'Two tax years mean two runs through the lower bands. The shares sold in January carry their risk for a few more weeks.' },
     { at: 4, t: '3 · 4 · 5 years', s: 'qualified small business stock', head: 'Qualified small business stock',
-      n: function () { var c = capRow().qsbs.cap, x = Math.min(g(), Math.max(c, 10 * state.basis)); return short(sale({ value: state.basis + x }).total); },
-      u: function () { return 'of tax excluded after five years, if your shares qualified (' + state.year + ' cap ' + short(capRow().qsbs.cap) + ')'; },
+      n: function () { return short(qsbs().excluded); },
+      u: function () { var q = qsbs(), sn = LAW.state[state.stateCode].name.replace(/ \(top rate\)/, '');
+        return 'of ' + (q.stateOwed ? 'federal ' : '') + 'tax excluded after five years, if your shares qualified (' + state.year + ' cap ' + short(capRow().qsbs.cap) + ')' +
+          (q.stateOwed ? '<span class="stq">' + sn + ' still taxes the excluded gain: <b>' + short(q.stateOwed) + '</b></span>' : ''); },
       d: 'Original-issue stock in a qualifying C corporation, issued after July 4, 2025: 50% of the gain excluded after three years, 75% after four, all of it after five, up to the cap.' },
     { at: 5.6, t: '7 years', s: 'exchange fund', head: 'Exchange fund',
       n: function () { return short(sale().total); }, u: 'of tax not paid at the exchange; still owed when you sell what comes out',

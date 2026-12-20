@@ -101,7 +101,7 @@ function sourcesHTML() {
     ['Net unrealized appreciation', 'IRC §402(e)(4); Treas. Reg. §1.402(a)-1(b); §1.1411-8'],
     ['Installment sales', 'IRC §453, §453A'],
     ['Exchange funds', 'IRC §721(b), §351(e); Treas. Reg. §1.351-1(c); seven years: IRC §704(c)(1)(B), §737'],
-    ['Qualified small business stock', 'IRC §1202 as amended by P.L. 119-21 §70431; 2027 cap: Rev. Proc. 2026-35 §3.42'],
+    ['Qualified small business stock', 'IRC §1202 as amended by P.L. 119-21 §70431; 2027 cap: Rev. Proc. 2026-35 §3.42; Illinois add-back: 35 ILCS 5/203(a)(2)(D-26), IDOR Informational Bulletin FY 2027-01'],
     ['Opportunity Zones', 'IRC §1400Z-2 as amended by P.L. 119-21 §70421; zones from 2027: IRS Notice 2026-67'],
     ['Charitable giving: 0.5% floor, 35% cap, non-itemizer deduction', 'IRC §170 as amended by P.L. 119-21'],
     ['Insider sales', 'SEC Rule 10b5-1 (17 CFR 240.10b5-1); Rule 144 (17 CFR 230.144)'],
