@@ -9,6 +9,7 @@ const target = args.find(a => !a.startsWith('--')) || path.join(here, '..', 'ind
 const url = /^https?:/.test(target) ? target : 'file://' + path.resolve(target);
 const SIZES = [[1720, 1440, 1], [1920, 1080, 1], [1366, 768, 1], [1720, 1440, 1.5]];
 const b = await launch(), p = await b.newPage();
+await p.send('Emulation.setFocusEmulationEnabled', { enabled: true }); // key presses reach the page as in a focused window
 if (block) {
   await p.send('Fetch.enable', { patterns: [{ urlPattern: '*figures.json*' }, { urlPattern: '*limits.json*' }] });
   p.on('Fetch.requestPaused', e => p.send('Fetch.failRequest', { requestId: e.requestId, errorReason: 'BlockedByClient' }));
