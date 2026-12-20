@@ -52,7 +52,7 @@ function render() {
   var t = tabById(state.tab), sec = $('#tab-' + t.id);
   if (sec && t.draw) t.draw(sec, state, shownFor(t));
   var f = FIG[state.year];
-  $('#foot-src').textContent = 'Figures for ' + state.year + ': ' + f.source + ' · checked ' + fmtDate(f.lastVerified);
+  $('#foot-src').textContent = 'Figures for ' + state.year + ': IRS Rev. Proc. ' + ((f.docs && f.docs.rp) || '') + '; IRC §1(h), §1411; Illinois 35 ILCS 5/201 · checked ' + fmtDate(f.lastVerified);
 }
 function renderPanel() {
   var r = sale();

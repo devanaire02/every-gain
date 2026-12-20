@@ -28,6 +28,11 @@ for (const [W, H, z] of SIZES) {
       return out.slice(0,3).join('; ')})()`);
     if (r) fail(at, id, r);
   }
+  const topH = await p.eval(`document.querySelector('.top').getBoundingClientRect().height`);
+  if (topH > 90) fail(at, 'top bar wraps (' + Math.round(topH) + 'px tall)');
+  await p.eval(`go('decision')`); await sleep(400);
+  const clash = await p.eval(`(()=>{const L=document.querySelectorAll('#dec-stage [data-label]');if(L.length<10)return 'no tagged labels found';const x=+document.querySelector('#dec-stage svg').dataset.chartLeft;return [...document.querySelectorAll('#dec-stage [data-label]')].filter(t=>t.getBoundingClientRect().right-document.querySelector('#dec-stage svg').getBoundingClientRect().left>x-6).map(t=>t.textContent).join('; ')})()`);
+  if (clash) fail(at, 'labels run into the bars:', clash);
   // Present: step through to the last step, then out
   await p.eval(`go(TABS[0].id);scrollTo(0,0)`); await p.clickSel('#btn-present'); await sleep(400);
   await p.key(' '); await sleep(900); // Space steps forward and must not press the Present button again
@@ -40,6 +45,13 @@ for (const [W, H, z] of SIZES) {
   await p.key('Escape'); await sleep(200);
   if (await p.eval(`state.present`)) fail(at, 'Esc did not leave Present');
 }
+// The decision tab, Illinois example: $4M, $400K basis, $300K other income, married, 2026
+await p.eval(`go('decision')`); await sleep(500);
+const dec = await p.eval(`document.querySelector('#tab-decision').innerText+' '+document.querySelector('#panel').innerText`);
+for (const want of ['$1.02M', '25%', '$949K', '$759K', 'Pay it, wisely', 'Spread it', 'Defer it', 'Give it', 'Hold it'])
+  if (!dec.includes(want)) fail('decision tab is missing', want);
+if (await p.eval(`getComputedStyle(document.querySelector('#capbar')).display!=='none'`)) fail('caption bar shows outside Present');
+if (await p.eval(`/CMS|SSA|Medicare/.test(document.querySelector('#foot-src').textContent)`)) fail('footer names sources this page does not use');
 // typed amounts
 const nums = await p.eval(`JSON.stringify([num('$4,000,000'),num('abc'),num(''),num(' 1,250 ')])`);
 if (nums !== '[4000000,0,0,1250]') fail('num():', nums);

@@ -76,3 +76,15 @@ body.presenting .foot{padding-bottom:5rem}
   .tab{display:flex!important;break-after:page;animation:none}.fade{opacity:1!important}
   .foot{color:#555}
 }
+/* The decision */
+#dec-stage{min-height:clamp(560px,62vh,820px)}
+.vol{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;font-size:.95rem;color:var(--ink2);margin:1.2rem 0 .6rem}
+.vol input{accent-color:var(--goldL);width:14rem}.vol b{font-family:var(--serif);font-weight:400;font-size:1.3rem;color:var(--ink)}
+#dec-drag{margin-top:.6rem}
+.capbar[hidden],.drawer[hidden]{display:none}
+@media (max-width:1600px){
+  .top{gap:1.1rem}.brand{letter-spacing:.2em;font-size:.76rem}
+  #tabs{gap:1rem}#tabs button{font-size:.86rem}
+  .seg button{padding:.42rem .6rem;font-size:.8rem}.btn{padding:.45rem .7rem;font-size:.82rem}
+}
+@media (max-width:1250px){.brand span{display:none}}
