@@ -15,7 +15,7 @@
       { n: 'Spread it', d: 'sell over five years · installment sale', blocks: [0, 1, 2, 3, 4].map(function (i) { return [i, five]; }), tot: short(five.total * 5) + ' over 5 yrs',
         ask: (now.total - five.total * 5 > 500 ? 'About ' + short(now.total - five.total * 5) + ' less tax; ' : 'Little tax saved here; ') + 'the rest stays in one stock meanwhile.' },
       { n: 'Defer it', d: 'exchange fund · Opportunity Zone · borrowing', ghost: [[10, now.total, 'still owed when sold']], tot: '$0 now', ask: 'Locked up seven years or more; the tax travels with it.' },
-      { n: 'Give it', d: 'donor-advised fund · charitable trust · family', blocks: [[0, give]], ghostTop: now.total - give.total, tot: short(give.total) + ' if a quarter is given', ask: 'No tax on the shares given; gifts to charity also earn a deduction. A gift is permanent.' },
+      { n: 'Give it', d: 'donor-advised fund · charitable trust · family', blocks: [[0, give]], ghostTop: now.total - give.total, tot: short(give.total) + ' if a quarter is given', ask: 'No tax on shares given; a deduction for charity. Gifts are permanent.' },
       { n: 'Hold it', d: 'step-up in basis for heirs', ghost: [[10, now.total, 'gone for heirs (§1014)']], tot: '$0 for heirs', ask: 'All the one-stock risk until then.' }
     ];
   }
