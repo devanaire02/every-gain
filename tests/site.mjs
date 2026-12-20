@@ -7,7 +7,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2), block = args.includes('--block-figures');
 const target = args.find(a => !a.startsWith('--')) || path.join(here, '..', 'index.html');
 const url = /^https?:/.test(target) ? target : 'file://' + path.resolve(target);
-const SIZES = [[1720, 1440, 1], [1920, 1080, 1], [1366, 768, 1], [1720, 1440, 1.5]];
+const SIZES = args.includes('--quick') ? [[1720, 1440, 1]] : [[1720, 1440, 1], [1920, 1080, 1], [1366, 768, 1], [1720, 1440, 1.5]];
 const b = await launch(), p = await b.newPage();
 await p.send('Emulation.setFocusEmulationEnabled', { enabled: true }); // key presses reach the page as in a focused window
 if (block) {
@@ -99,6 +99,16 @@ const nums = await p.eval(`JSON.stringify([num('$4,000,000'),num('abc'),num(''),
 if (nums !== '[4000000,0,0,1250]') fail('num():', nums);
 await p.eval(`(()=>{const v=document.querySelector('#in-value');v.value='';v.dispatchEvent(new Event('input',{bubbles:true}))})()`); await sleep(300);
 if (await p.eval(`/NaN|undefined|Infinity/.test(document.body.innerText)`)) fail('an empty value shows NaN/Infinity');
+// Print: every tab drawn, one or more pages each, landscape
+await p.viewport(1720, 1440, 1); await p.goto(url); await sleep(1200);
+await p.eval(`window.dispatchEvent(new Event('beforeprint'))`); await sleep(800);
+const pdf = await p.pdf(path.join(here, '..', 'shots', 'print.pdf'), { landscape: true });
+const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+if (pages < 6) fail('print has', pages, 'pages');
+const blank = await p.eval(`TABS.filter(t=>!document.querySelector('#tab-'+t.id).innerText.trim()).map(t=>t.id).join(',')`);
+if (blank) fail('tabs empty in print:', blank);
+console.log('print pages:', pages);
+await p.eval(`window.dispatchEvent(new Event('afterprint'))`);
 console.log('figures:', await p.eval(`Object.entries(FIG).map(([y,v])=>y+' '+v.lastVerified).join(', ')+' · showing '+state.year`));
 console.log(bad ? bad + ' problems' : 'every tab and Present step checks out');
 console.log(p.errors.length ? 'ERRORS:\n' + [...new Set(p.errors)].join('\n') : 'no errors');

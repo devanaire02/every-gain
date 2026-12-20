@@ -68,13 +68,26 @@ svg text{font-family:var(--sans)}
 body.presenting #tabs,body.presenting .tools .seg,body.presenting #btn-sources{visibility:hidden}
 body.presenting .foot{padding-bottom:5rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.printing .tab{display:flex;min-height:0}
 @media print{
-  @page{size:landscape;margin:12mm}
-  body{background:#fff;display:block}.top .tools,#tabs,.capbar,.drawer{display:none!important}
-  .top{color:#000}.brand span{color:var(--gold)}
-  main{display:grid;grid-template-columns:1fr 300px}.panel,.foot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .tab{display:flex!important;break-after:page;animation:none}.fade{opacity:1!important}
+  @page{size:landscape;margin:10mm}
+  body{background:#fff;display:block;min-height:0}
+  .top .tools,#tabs,.capbar,.drawer{display:none!important}
+  .top{color:#000;padding:0 0 4mm}.brand span{color:var(--gold);display:inline!important}
+  #dec-stage{min-height:0}
+  main{display:flex;flex-direction:column-reverse}
+  .panel,.foot,.onyxcard,.lane,.page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .panel{display:grid;grid-template-columns:1fr 1.4fr;column-gap:3rem;padding:1.2rem 1.6rem;break-inside:avoid}
+  .pout{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+  .panel .lab.sec{margin-top:0}.panel .big{font-size:2.8rem}.panel .row{padding:.35rem 0;font-size:.85rem}.panel .row input,.panel .row select{font-size:1.05rem}
+  .panel select{appearance:none}
+  .tab{display:flex!important;break-before:page;animation:none;min-height:0}
+  .tab:first-child{break-before:auto}
+  .fade{opacity:1!important}*{animation:none!important;transition:none!important}
+  svg{max-width:100%;height:auto}.stage{min-height:0}
+  .card,.lane,.timely li,#cmp-table tr,.box{break-inside:avoid}
   .foot{color:#555}
+}
 }
 /* The decision */
 #dec-stage{min-height:clamp(560px,62vh,820px)}

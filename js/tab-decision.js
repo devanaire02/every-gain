@@ -21,7 +21,7 @@
   }
   function drawEndings(stage, s, shown) {
     stage.innerHTML = '';
-    var W = stage.clientWidth, H = Math.max(560, stage.clientHeight), r = sale(), V = s.value, B = Math.min(s.basis, V), G = Math.max(0, V - B);
+    var W = stage.clientWidth, H = document.body.classList.contains('printing') ? 470 : Math.min(900, Math.max(560, stage.clientHeight)), r = sale(), V = s.value, B = Math.min(s.basis, V), G = Math.max(0, V - B);
     var svg = el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Your position and the tax under each of five endings, by year' }, stage);
     // the position
     var pos = el('g', {}, svg), sc = W / Math.max(V, 1), ph = Math.max(26, H * 0.045);

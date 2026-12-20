@@ -141,6 +141,13 @@ function fullView() { // jump to the last beat of the current tab
   for (var i = b.length - 1; i >= 0; i--) if (b[i].tab === cur.tab) { state.beat = i; break; }
   lock = false; showBeat();
 }
+/* ---------- print: draw every tab, stacked, fully revealed ---------- */
+function prepPrint() {
+  if (state.present) present(false);
+  closeDrawer(); document.body.classList.add('printing');
+  TABS.forEach(function (t) { var sec = $('#tab-' + t.id); if (sec && t.draw) t.draw(sec, state, Infinity); });
+}
+function endPrint() { document.body.classList.remove('printing'); render(); }
 /* ---------- start ---------- */
 function boot() {
   state.year = figYear();
@@ -174,6 +181,7 @@ function boot() {
     else if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); step(-1); }
     else if (e.key === 'f' || e.key === 'F') fullView();
   });
+  window.addEventListener('beforeprint', prepPrint); window.addEventListener('afterprint', endPrint);
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(render, 120); });
   readInputs(); go(state.tab);
   figPull().then(function (changed) { if (changed) { if (!FIG[state.year]) state.year = figYear(); buildYears(); render(); } });
