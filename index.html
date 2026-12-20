@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Every Gain Has an Ending · A.A.I. Research Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Capital gains, concentrated stock and tax-efficient investing: the ways a gain can end, what each costs, and when the tax comes due.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg id="seal" viewBox="-52 -52 104 104" aria-hidden="true"></svg><span class="wm"><b>A.A.I.</b> Research Intelligence</span><span class="tool">Capital gains &amp; concentrated stock</span></div>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <div class="tools">
+    <div class="seg" id="years" aria-label="Tax year"></div>
+    <div class="seg" id="filing" aria-label="Filing status"><button data-fs="MFJ">Married</button><button data-fs="S">Single</button></div>
+    <button class="btn" id="btn-sources">Sources</button>
+    <button class="btn p" id="btn-present">Present</button>
+  </div>
+</header>
+<main>
+  <section class="page" id="page"></section>
+  <aside class="panel" id="panel">
+    <div class="pin">
+    <div class="lab">Your position</div>
+    <label class="row">Today's value<input id="in-value" inputmode="numeric" value="4,000,000"></label>
+    <label class="row">What you paid (basis)<input id="in-basis" inputmode="numeric" value="400,000"></label>
+    <label class="row">Other income this year<input id="in-other" inputmode="numeric" value="300,000"></label>
+    <label class="row">State<select id="in-state"><option value="IL">Illinois</option><option value="CA">California (top rate)</option><option value="NY">New York (top rate)</option><option value="none">No state tax</option></select></label>
+    <label class="row check">Held more than a year<input type="checkbox" id="in-held" checked></label>
+    </div>
+    <div class="pout"><div>
+    <div class="lab sec">Selling it all today</div>
+    <div class="big cu" id="out-tax">—</div>
+    <div class="split" id="out-split"></div>
+    <div class="sub" id="out-taxsub"></div>
+    </div><div>
+    <div class="lab sec">The same cost as a drop of</div>
+    <div class="big g" id="out-drop">—</div>
+    <div class="sub" id="out-dropsub"></div>
+    </div></div>
+  </aside>
+</main>
+<footer class="foot"><span id="foot-src"></span><span>Educational illustration · Not tax or investment advice · 2026</span></footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="false" hidden><button class="x" id="drawer-x" aria-label="Close">×</button><div id="drawer-body"></div></div>
+<div class="capbar" id="capbar" hidden>
+  <span class="step" id="cap-step"></span><span class="cap" id="cap-text"></span>
+  <button class="btn" id="cap-full">Full view</button><button class="btn" id="cap-exit">Exit</button>
+</div>
+
+<script src="js/figures.js"></script>
+<script src="js/tax.js"></script>
+<script src="js/pull.js"></script>
+<script src="js/app.js"></script>
+<script src="js/strategies.js"></script>
+<script src="js/tab-decision.js"></script>
+<script src="js/tab-habits.js"></script>
+<script src="js/tab-endings.js"></script>
+<script src="js/tab-stock.js"></script>
+<script src="js/tab-compare.js"></script>
+<script src="js/tab-timely.js"></script>
+</body>
+</html>
