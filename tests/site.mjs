@@ -51,6 +51,17 @@ const dec = await p.eval(`document.querySelector('#tab-decision').innerText+' '+
 for (const want of ['$1.02M', '25%', '$949K', '$759K', 'Pay it, wisely', 'Spread it', 'Defer it', 'Give it', 'Hold it'])
   if (!dec.includes(want)) fail('decision tab is missing', want);
 if (await p.eval(`getComputedStyle(document.querySelector('#capbar')).display!=='none'`)) fail('caption bar shows outside Present');
+// review fixes: harvested-loss value at the top of the stack; 0%-band message; family gifts get no deduction; 2026 OZ window
+await p.eval(`go('stock')`); await sleep(400);
+await p.clickSel('#tab-stock [data-dot="0"]'); await sleep(400);
+const harv = await p.eval(`document.querySelector('#tab-stock').innerText`);
+if (!/\$28\.75K|\$28,750|\$29K/.test(harv)) fail('harvested-loss value is not the top-of-stack $28,750 per $100,000');
+if (/Give it[\s\S]{0,200}plus a deduction\./.test(dec)) fail('Give it says every gift earns a deduction');
+const low = await p.eval(`(()=>{const o={...state};Object.assign(state,{value:50000,basis:10000,other:0,fs:'S',stateCode:'none'});renderPanel();const t=document.querySelector('#panel').innerText;Object.assign(state,o);renderPanel();return t})()`);
+if (/worth no more than you paid/.test(low)) fail('panel calls a $40K gain "worth no more than you paid"');
+await p.clickSel('#tab-stock [data-dot="5"]'); await sleep(400);
+const oz = await p.eval(`(()=>{const y=state.year;state.year=2026;render();const t=document.querySelector('#tab-stock').innerText;state.year=y;render();return t})()`);
+if (/old rules end December 31, 2026\. The new rules start with 2027 investments\.$/m.test(oz) || !/180 days/.test(oz)) fail('2026 Opportunity Zone text omits the 2027 window');
 if (await p.eval(`/CMS|SSA|Medicare/.test(document.querySelector('#foot-src').textContent)`)) fail('footer names sources this page does not use');
 // Everyday habits: 0% room with $100,000 of other income, married, 2026
 await p.eval(`(()=>{const o=document.querySelector('#in-other');o.value='100,000';o.dispatchEvent(new Event('input',{bubbles:true}));go('habits')})()`); await sleep(500);

@@ -6,7 +6,7 @@
   function capRow() { return CG[state.year] || CG[2027]; }
   var DOTS = [
     { at: 0, t: 'Today', s: 'lots and harvesting', head: 'Choose lots, harvest losses',
-      n: function () { return short(saleTax({ value: 100000, basis: 0, longTerm: true, other: state.other, fs: state.fs, state: state.stateCode, year: state.year }).total); },
+      n: function () { var big = Math.max(state.value, state.basis + 100000); return short(sale({ value: big }).total - sale({ value: big, basis: state.basis + 100000 }).total); }, // a loss cancels gain at the top of the stack
       u: 'of tax that every $100,000 of harvested losses cancels',
       d: 'Losses realized anywhere in the portfolio cancel gains in the stock, dollar for dollar. Naming high-cost lots shrinks the gain on what you do sell.' },
     { at: 1, t: 'A year and a day', s: 'short- to long-term', head: 'Wait for the long-term rates',
@@ -26,7 +26,7 @@
       d: 'Your shares join a pooled portfolio, with no tax on the exchange. After seven years you can leave with a basket of the fund\'s holdings at your old cost.' },
     { at: 7.2, t: '10 years', s: 'Opportunity Zone', head: 'Opportunity Zone fund',
       n: function () { return state.year >= 2027 ? short(sale().total * capRow().oz.step5) : '$0'; },
-      u: function () { return state.year >= 2027 ? 'of the tax excused after five years (10% of the gain; 30% for rural funds), plus no tax on the fund\'s own growth after ten' : 'deferred for a 2026 gain: the old rules end December 31, 2026. The new rules start with 2027 investments.'; },
+      u: function () { return state.year >= 2027 ? 'of the tax excused after five years (10% of the gain; 30% for rural funds), plus no tax on the fund\'s own growth after ten' : 'deferred under the old rules, which end December 31, 2026. A gain from about July 2026 on can still be invested in early 2027, within 180 days of the sale, under the new rules (IRC §1400Z-2, as amended by P.L. 119-21).'; },
       d: 'Reinvest the gain within 180 days in a qualified fund. From 2027: tax put off five years, then reduced; hold ten years and the fund\'s growth is free of tax.' },
     { at: 9, t: 'A lifetime', s: 'step-up for heirs', head: 'Step-up in basis',
       n: function () { return short(sale().total); }, u: 'of tax that disappears for heirs, if the stock holds its value',

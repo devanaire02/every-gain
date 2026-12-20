@@ -63,10 +63,10 @@ function renderPanel() {
   $('#out-taxsub').innerHTML = r.total ? short(r.fed) + ' federal' + (r.state ? ', ' + short(r.state) + ' ' + sn : '') +
     '<small>' + (state.longTerm ? 'Long-term gain rates' : 'Ordinary income rates (held a year or less)') + ', the 3.8% net investment income tax' +
     (r.state ? ' and ' + sn + ' ' + (LAW.state[state.stateCode].rate * 100).toFixed(2).replace(/0$/, '') + '%' : '') + ', stacked on your other income.</small>'
-    : 'No tax to sell.<small>The position is worth no more than you paid for it.</small>';
+    : (r.gain > 0 ? 'No tax to sell.<small>The whole gain falls in the 0% band for long-term gains, given your other income.</small>' : 'No tax to sell.<small>The position is worth no more than you paid for it.</small>');
   $('#out-drop').textContent = r.total ? pct(r.dropPct) : '—';
   $('#out-dropsub').textContent = r.total ? 'A single stock can fall that far in a bad quarter. The tax is certain; the drop is not. Each ending trades one for the other differently.'
-    : 'With no gain, selling costs no tax; a loss can offset other gains.';
+    : (r.gain > 0 ? 'This gain sells free of tax this year; the 0% band resets each January.' : 'With no gain, selling costs no tax; a loss can offset other gains.');
 }
 function buildYears() {
   var box = $('#years'); box.innerHTML = '';
