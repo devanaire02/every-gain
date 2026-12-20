@@ -106,7 +106,7 @@
           '<div class="stage" id="dec-stage"></div>' +
           '<p class="note">Bar height = tax; position = the year it comes due. &ldquo;Give it&rdquo; assumes a quarter of the shares are given and the rest sold.</p>' +
           '<div class="key"><span><i style="background:var(--basis)"></i>What you paid (basis)</span><span><i style="background:var(--goldL)"></i>Gain: yours</span><span><i style="background:var(--cuL)"></i>Federal tax</span><span><i style="background:var(--st)"></i>State tax</span><span><i style="border:1.5px dashed #8a8478;height:.6em"></i>Tax put off or never owed</span></div>' +
-          '<section class="drag" id="dec-drag-sec"><div class="kicker" style="margin-top:3.4rem">Why it matters</div><h2>Same average return, a different ride.</h2>' +
+          '<section class="drag" id="dec-drag-sec"><div class="kicker" style="margin-top:3.4rem">Why it matters</div><h2>Same average return, a <b>different ride</b>.</h2>' +
           '<p class="lead">A single stock swings more than a spread-out portfolio. Even when both average the same return, the bumpier one compounds slower: roughly, the annualized return is the average return minus half the volatility squared.</p>' +
           '<label class="vol">One stock\'s yearly swings (volatility) <input type="range" id="dec-vol" min="20" max="60" step="5" value="35"> <b id="dec-vol-v">35%</b> <span class="note">· spread out: 16% · both have the same 9% average yearly return</span></label>' +
           '<div id="dec-drag"></div>' +
