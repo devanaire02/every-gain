@@ -1,0 +1,52 @@
+// Opens the page (a local file or the published link) and checks it at the sizes it's shown at:
+// no script errors, no "NaN", no labels cut off, every tab, every Present step, and which sites it asked for.
+// usage: node tests/site.mjs [file-or-url] [--block-figures]
+import { launch, sleep } from './cdp.mjs';
+import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2), block = args.includes('--block-figures');
+const target = args.find(a => !a.startsWith('--')) || path.join(here, '..', 'index.html');
+const url = /^https?:/.test(target) ? target : 'file://' + path.resolve(target);
+const SIZES = [[1720, 1440, 1], [1920, 1080, 1], [1366, 768, 1], [1720, 1440, 1.5]];
+const b = await launch(), p = await b.newPage();
+if (block) {
+  await p.send('Fetch.enable', { patterns: [{ urlPattern: '*figures.json*' }, { urlPattern: '*limits.json*' }] });
+  p.on('Fetch.requestPaused', e => p.send('Fetch.failRequest', { requestId: e.requestId, errorReason: 'BlockedByClient' }));
+}
+let bad = 0; const fail = (...m) => { bad++; console.log(...m); };
+for (const [W, H, z] of SIZES) {
+  await p.viewport(Math.round(W / z), Math.round(H / z), z);
+  await p.goto(url); await sleep(1500);
+  const at = `${W}x${H} at ${z * 100}%`;
+  const tabs = await p.eval(`TABS.map(t=>t.id)`);
+  for (const id of tabs) {
+    await p.eval(`go('${id}')`); await sleep(400);
+    const r = await p.eval(`(()=>{const sec=document.querySelector('#tab-${id}');if(!sec||!sec.classList.contains('on'))return 'not shown';
+      if(/NaN|undefined/.test(document.body.innerText))return 'NaN/undefined on page';
+      const st=sec.getBoundingClientRect();const out=[...sec.querySelectorAll('svg text')].map(t=>({s:t.textContent,r:t.getBoundingClientRect()})).filter(o=>o.r.width&&(o.r.right>st.right+3||o.r.left<st.left-3)).map(o=>'cut off: '+o.s);
+      return out.slice(0,3).join('; ')})()`);
+    if (r) fail(at, id, r);
+  }
+  // Present: step through to the last step, then out
+  await p.eval(`go(TABS[0].id);scrollTo(0,0)`); await p.clickSel('#btn-present'); await sleep(400);
+  await p.key(' '); await sleep(900); // Space steps forward and must not press the Present button again
+  if (!(await p.eval(`state.present`))) fail(at, 'Space left Present');
+  await p.key('ArrowLeft'); await sleep(900);
+  const n = await p.eval(`presentBeats().length`);
+  for (let i = 1; i < n; i++) { await p.key('ArrowRight'); await sleep(900); }
+  const reached = await p.eval(`state.beat`);
+  if (reached !== n - 1) fail(at, `Present stopped at step ${reached + 1} of ${n}`);
+  await p.key('Escape'); await sleep(200);
+  if (await p.eval(`state.present`)) fail(at, 'Esc did not leave Present');
+}
+// typed amounts
+const nums = await p.eval(`JSON.stringify([num('$4,000,000'),num('abc'),num(''),num(' 1,250 ')])`);
+if (nums !== '[4000000,0,0,1250]') fail('num():', nums);
+await p.eval(`(()=>{const v=document.querySelector('#in-value');v.value='';v.dispatchEvent(new Event('input',{bubbles:true}))})()`); await sleep(300);
+if (await p.eval(`/NaN|undefined|Infinity/.test(document.body.innerText)`)) fail('an empty value shows NaN/Infinity');
+console.log('figures:', await p.eval(`Object.entries(FIG).map(([y,v])=>y+' '+v.lastVerified).join(', ')+' · showing '+state.year`));
+console.log(bad ? bad + ' problems' : 'every tab and Present step checks out');
+console.log(p.errors.length ? 'ERRORS:\n' + [...new Set(p.errors)].join('\n') : 'no errors');
+console.log('asked for:', [...new Set(p.requests.filter(u => !/^(data|file):/.test(u)).map(u => u.split('/').slice(0, 3).join('/')))].join('  ') || 'nothing outside the page');
+await p.close(); await b.close();
+process.exit(bad || p.errors.length ? 1 : 0);

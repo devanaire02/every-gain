@@ -1,0 +1,78 @@
+/* Every Gain Has an Ending · A.A.I. Research Intelligence
+   Off-white page in an onyx frame. Gold = the client's; copper = federal tax; black (ivory on onyx) = state tax;
+   grey = basis and anything faded. Newsreader for headlines and big numbers, Archivo for everything else. */
+:root{
+  --page:#fffefb;--page2:#f6f1e6;--onyx:#171717;--onyx2:#202020;--ink:#1b1a18;--ink2:#3a3732;--mute:#6f6a60;--rule:#e4dccb;
+  --gold:#80591a;--goldL:#b98f42;--goldO:#dcbc7c;--cu:#9f4a14;--cuL:#b0571c;--cuO:#eea36c;--cuOL:#d4783d;--st:#201f1d;--ivory:#f5f0e2;
+  --basis:#c9c3b6;--grey:#a39d90;--serif:'Newsreader',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--onyx);color:var(--ink);font-family:var(--sans);display:grid;grid-template-rows:auto 1fr auto;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:2rem;padding:1rem clamp(1.4rem,3vw,3.4rem);color:#fff;flex-wrap:wrap}
+.brand{letter-spacing:.32em;font-size:.82rem;white-space:nowrap}.brand b{font-weight:500}.brand span{color:var(--goldO);margin-left:.6em}
+#tabs{display:flex;gap:clamp(1rem,1.8vw,2.2rem);flex:1;justify-content:center;flex-wrap:wrap}
+#tabs button{background:none;border:0;color:#cfc9bd;font-size:.95rem;padding:.45rem 0;border-bottom:2px solid transparent}
+#tabs button:hover{color:#fff}#tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--goldO)}
+.tools{display:flex;gap:.6rem;align-items:center}
+.seg{display:flex;border:1px solid #4a4a4a}.seg button{background:none;border:0;color:#cfc9bd;padding:.5rem .8rem;font-size:.88rem}
+.seg button[aria-pressed=true]{background:#fff;color:var(--onyx)}
+.btn{background:none;border:1px solid #555;color:#fff;padding:.52rem 1rem;font-size:.9rem}
+.btn:hover{border-color:#999}.btn.p{background:var(--goldO);color:var(--onyx);border-color:var(--goldO);font-weight:600}
+main{display:grid;grid-template-columns:1fr clamp(320px,24vw,440px);min-height:0}
+.page{background:linear-gradient(180deg,var(--page),var(--page2));padding:clamp(1.6rem,3vw,3.4rem) clamp(1.6rem,3.4vw,3.8rem) 2rem;min-width:0;position:relative}
+.tab{display:none;flex-direction:column;min-height:100%}.tab.on{display:flex;animation:in .5s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.78rem;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;color:var(--ink)}
+h1{font-size:clamp(2.8rem,4.6vw,5.4rem);line-height:.98;margin:.8rem 0 1rem;max-width:15ch}
+h2{font-size:clamp(2.2rem,3.4vw,3.8rem);line-height:1.02;margin:.7rem 0 .9rem;max-width:20ch}
+h1 em,h2 em{color:var(--gold)}
+.lead{font-family:var(--serif);font-size:clamp(1.12rem,1.35vw,1.42rem);line-height:1.45;color:var(--ink2);max-width:56ch}
+.stage{position:relative;flex:1;min-height:560px;margin-top:1.6rem}
+.note{font-size:.82rem;color:var(--mute);line-height:1.45}
+.key{display:flex;gap:1.5rem;font-size:.85rem;color:var(--mute);margin-top:.8rem;flex-wrap:wrap}
+.key i{display:inline-block;width:1.1em;height:.7em;margin-right:.45em;vertical-align:middle}
+svg text{font-family:var(--sans)}
+.fade{opacity:0;transition:opacity .7s var(--ease)}.fade.show{opacity:1}
+/* the panel */
+.panel{background:var(--onyx);color:#fff;padding:2.4rem 2.2rem;border-left:1px solid #2a2a2a}
+.lab{font-size:.75rem;letter-spacing:.22em;color:var(--goldO);text-transform:uppercase;margin-bottom:.9rem}
+.lab.sec{margin-top:2.2rem}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px solid #3a3a3a;padding:.65rem 0;font-size:.95rem;color:#e8e4da}
+.row input,.row select{background:none;border:0;color:#fff;font-family:var(--serif);font-size:1.4rem;text-align:right;width:9.5rem;min-width:0}
+.row select{width:auto;max-width:12rem}.row select option{color:#111}
+.row input:focus,.row select:focus{outline:1px solid var(--goldO);outline-offset:3px}
+.row.check input{width:auto;accent-color:var(--goldO);transform:scale(1.25)}
+.big{font-family:var(--serif);font-weight:300;font-size:clamp(3.6rem,4.8vw,5.4rem);line-height:1;margin:.25rem 0 .55rem}
+.big.cu{color:var(--cuO)}.big.g{color:var(--goldO)}
+.sub{font-size:1rem;color:#fff;line-height:1.5}.sub small{display:block;color:#aaa49a;font-size:.85rem;margin-top:.3rem}
+.split{display:flex;height:.7rem;margin:.9rem 0 .5rem}.split i{display:block}
+.foot{display:flex;justify-content:space-between;gap:2rem;color:#aaa49a;font-size:.8rem;padding:.9rem clamp(1.4rem,3vw,3.4rem)}
+/* drawer: opens over the panel; a click outside closes it */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,42vw);background:var(--page);color:var(--ink);z-index:40;box-shadow:-24px 0 60px rgba(0,0,0,.28);padding:2.6rem 2.4rem;overflow:auto;transform:translateX(100%);transition:transform .45s var(--ease)}
+.drawer.open{transform:none}
+.drawer .x{position:absolute;top:1rem;right:1.2rem;background:none;border:0;font-size:1.8rem;color:var(--mute)}
+.drawer h3{font-family:var(--serif);font-weight:300;font-size:2rem;line-height:1.1;margin:.5rem 0 1rem}
+.drawer h4{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:1.6rem 0 .5rem}
+.drawer p,.drawer li{font-size:1rem;line-height:1.55;color:var(--ink2)}.drawer ul{padding-left:1.1rem}.drawer li{margin:.3rem 0}
+.drawer .src{font-size:.85rem;color:var(--mute)}
+.drawer .ex{background:#f3ecdd;padding:1rem 1.1rem;margin-top:.6rem;font-size:.98rem;line-height:1.5}
+.drawer a{color:var(--gold)}
+/* Present */
+.capbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--onyx);color:#fff;display:flex;align-items:center;gap:1.4rem;padding:1rem clamp(1.4rem,3vw,3.4rem)}
+.capbar .step{color:var(--goldO);font-size:.8rem;letter-spacing:.18em;white-space:nowrap}
+.capbar .cap{flex:1;font-family:var(--serif);font-size:clamp(1.1rem,1.4vw,1.4rem)}
+body.presenting #tabs,body.presenting .tools .seg,body.presenting #btn-sources{visibility:hidden}
+body.presenting .foot{padding-bottom:5rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  @page{size:landscape;margin:12mm}
+  body{background:#fff;display:block}.top .tools,#tabs,.capbar,.drawer{display:none!important}
+  .top{color:#000}.brand span{color:var(--gold)}
+  main{display:grid;grid-template-columns:1fr 300px}.panel,.foot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tab{display:flex!important;break-after:page;animation:none}.fade{opacity:1!important}
+  .foot{color:#555}
+}
