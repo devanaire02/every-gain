@@ -52,6 +52,17 @@ for (const want of ['$1.02M', '25%', '$949K', '$759K', 'Pay it, wisely', 'Spread
   if (!dec.includes(want)) fail('decision tab is missing', want);
 if (await p.eval(`getComputedStyle(document.querySelector('#capbar')).display!=='none'`)) fail('caption bar shows outside Present');
 if (await p.eval(`/CMS|SSA|Medicare/.test(document.querySelector('#foot-src').textContent)`)) fail('footer names sources this page does not use');
+// Everyday habits: 0% room with $100,000 of other income, married, 2026
+await p.eval(`(()=>{const o=document.querySelector('#in-other');o.value='100,000';o.dispatchEvent(new Event('input',{bubbles:true}));go('habits')})()`); await sleep(500);
+const zr = await p.eval(`(document.querySelector('[data-habit=zero] .hn')||{}).textContent`);
+if (zr !== '$31,100') fail('0% room card shows', zr, 'not $31,100');
+const ncards = await p.eval(`document.querySelectorAll('#tab-habits [data-habit]').length`);
+if (ncards < 10) fail('habits tab has', ncards, 'cards');
+await p.eval(`document.querySelector('[data-habit=muni]').click()`); await sleep(600);
+if (!(await p.eval(`!document.querySelector('#drawer').hidden && /Pub-101|Publication 101/.test(document.querySelector('#drawer').innerText)`))) fail('muni card drawer missing or unsourced');
+const bx = await p.eval(`(()=>{const r=document.querySelector('.brand').getBoundingClientRect();return [r.left+20,r.top+r.height/2]})()`); await p.click(bx[0], bx[1]); await sleep(600);
+if (!(await p.eval(`document.querySelector('#drawer').hidden`))) fail('a click outside did not close the drawer');
+await p.eval(`(()=>{const o=document.querySelector('#in-other');o.value='300,000';o.dispatchEvent(new Event('input',{bubbles:true}))})()`);
 // typed amounts
 const nums = await p.eval(`JSON.stringify([num('$4,000,000'),num('abc'),num(''),num(' 1,250 ')])`);
 if (nums !== '[4000000,0,0,1250]') fail('num():', nums);
