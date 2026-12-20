@@ -149,7 +149,15 @@ function prepPrint() {
 }
 function endPrint() { document.body.classList.remove('printing'); render(); }
 /* ---------- start ---------- */
+function drawSeal() { // the A.A.I. mark: three rings of fine line
+  var svg = $('#seal'); if (!svg) return;
+  svg.innerHTML = [[46, 12], [36, 12], [26, 12]].map(function (rn, q) {
+    var d = ''; for (var k = 0; k <= 720; k++) { var a = k / 720 * Math.PI * 2, z = rn[0] + 5 * Math.cos(rn[1] * a + q * Math.PI); d += (k ? 'L' : 'M') + (z * Math.cos(a)).toFixed(1) + ' ' + (z * Math.sin(a)).toFixed(1); }
+    return '<path d="' + d + '"/>';
+  }).join('');
+}
 function boot() {
+  drawSeal();
   state.year = figYear();
   var nav = $('#tabs'), page = $('#page');
   TABS.forEach(function (t) {

@@ -12,15 +12,19 @@ html,body{min-height:100%}
 body{background:var(--onyx);color:var(--ink);font-family:var(--sans);display:grid;grid-template-rows:auto 1fr auto;min-height:100vh}
 button{font:inherit;cursor:pointer}
 .top{display:flex;align-items:center;gap:2rem;padding:1rem clamp(1.4rem,3vw,3.4rem);color:#fff;flex-wrap:wrap}
-.brand{letter-spacing:.32em;font-size:.82rem;white-space:nowrap}.brand b{font-weight:500}.brand span{color:var(--goldO);margin-left:.6em}
+/* The A.A.I. header, the same on every A.A.I. page: seal, wordmark, tool name */
+.brand{display:flex;align-items:center;gap:.9rem;white-space:nowrap}
+#seal{width:2.5rem;height:2.5rem;overflow:visible;flex:none}#seal path{fill:none;stroke:var(--goldO);stroke-width:.9;vector-effect:non-scaling-stroke}
+.brand .wm{font-size:.82rem;font-stretch:122%;letter-spacing:.14em;text-transform:uppercase;color:var(--goldO)}.brand .wm b{font-weight:500;color:#fffdf8}
+.brand .tool{font:300 1.25rem/1 var(--serif);color:#fffdf8;border-left:1px solid rgba(220,188,124,.45);padding-left:1.1rem;margin-left:.2rem}
 #tabs{display:flex;gap:clamp(1rem,1.8vw,2.2rem);flex:1;justify-content:center;flex-wrap:wrap}
 #tabs button{background:none;border:0;color:#cfc9bd;font-size:.95rem;padding:.45rem 0;border-bottom:2px solid transparent}
 #tabs button:hover{color:#fff}#tabs button[aria-current=true]{color:#fff;border-bottom-color:var(--goldO)}
 .tools{display:flex;gap:.6rem;align-items:center}
-.seg{display:flex;border:1px solid #4a4a4a}.seg button{background:none;border:0;color:#cfc9bd;padding:.5rem .8rem;font-size:.88rem}
-.seg button[aria-pressed=true]{background:#fff;color:var(--onyx)}
-.btn{background:none;border:1px solid #555;color:#fff;padding:.52rem 1rem;font-size:.9rem}
-.btn:hover{border-color:#999}.btn.p{background:var(--goldO);color:var(--onyx);border-color:var(--goldO);font-weight:600}
+.seg{display:flex;border:1px solid rgba(220,188,124,.45)}.seg button{background:none;border:0;color:#e8e3d8;padding:.5rem .8rem;font-size:.88rem;transition:background .25s,color .25s}.seg button:hover{color:#fff}
+.seg button[aria-pressed=true]{background:rgba(220,188,124,.16);color:var(--goldO)}
+.btn{background:none;border:1px solid rgba(220,188,124,.45);color:#fff;padding:.55rem 1.1rem;font-size:.9rem;transition:border-color .25s}
+.btn:hover{border-color:var(--goldO)}.btn.p{background:var(--goldO);color:var(--onyx);border-color:var(--goldO);font-weight:600}.btn.p:hover{filter:brightness(1.09)}
 main{display:grid;grid-template-columns:1fr clamp(320px,24vw,440px);min-height:0}
 .page{background:linear-gradient(180deg,var(--page),var(--page2));padding:clamp(1.6rem,3vw,3.4rem) clamp(1.6rem,3.4vw,3.8rem) 2rem;min-width:0;position:relative}
 .tab{display:none;flex-direction:column;min-height:100%}.tab.on{display:flex;animation:in .5s var(--ease)}
@@ -73,7 +77,7 @@ body.printing .tab{display:flex;min-height:0}
   @page{size:landscape;margin:10mm}
   body{background:#fff;display:block;min-height:0}
   .top .tools,#tabs,.capbar,.drawer{display:none!important}
-  .top{color:#000;padding:0 0 4mm}.brand span{color:var(--gold);display:inline!important}
+  .top{color:#000;padding:0 0 4mm}.brand .wm{color:var(--gold)}.brand .wm b,.brand .tool{color:#151515}#seal path{stroke:var(--gold)}.brand .tool{display:inline!important}
   #dec-stage{min-height:0}
   main{display:flex;flex-direction:column-reverse}
   .panel,.foot,.onyxcard,.lane,.page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -96,11 +100,13 @@ body.printing .tab{display:flex;min-height:0}
 #dec-drag{margin-top:.6rem}
 .capbar[hidden],.drawer[hidden]{display:none}
 @media (max-width:1600px){
-  .top{gap:1.1rem}.brand{letter-spacing:.2em;font-size:.76rem}
+  .top{gap:1.1rem}
   #tabs{gap:1rem}#tabs button{font-size:.86rem}
   .seg button{padding:.42rem .6rem;font-size:.8rem}.btn{padding:.45rem .7rem;font-size:.82rem}
 }
-@media (max-width:1250px){.brand span{display:none}}
+@media (max-width:2200px){.brand .tool{display:none}}
+@media (max-width:1400px){.top{gap:.7rem}#tabs{gap:.7rem}#tabs button{font-size:.8rem}.brand{gap:.6rem}.brand .wm{font-size:.74rem;letter-spacing:.1em}.tools{gap:.4rem}}
+
 /* Everyday habits */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(260px,22vw,340px),1fr));gap:14px;margin-top:2rem}
 .card{background:var(--page);border:1px solid var(--rule);text-align:left;padding:1.5rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.35rem;color:var(--ink);transition:background .3s var(--ease)}
