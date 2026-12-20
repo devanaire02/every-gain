@@ -63,6 +63,16 @@ if (!(await p.eval(`!document.querySelector('#drawer').hidden && /Pub-101|Public
 const bx = await p.eval(`(()=>{const r=document.querySelector('.brand').getBoundingClientRect();return [r.left+20,r.top+r.height/2]})()`); await p.click(bx[0], bx[1]); await sleep(600);
 if (!(await p.eval(`document.querySelector('#drawer').hidden`))) fail('a click outside did not close the drawer');
 await p.eval(`(()=>{const o=document.querySelector('#in-other');o.value='300,000';o.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+// Five endings: "Defer it" shows the exchange fund; its drawer opens and closes on a real outside click
+await p.eval(`go('endings');scrollTo(0,0)`); await sleep(500);
+await p.clickSel('[data-ending=defer]'); await sleep(700);
+if (!(await p.eval(`!!document.querySelector('#end-cards [data-strat=xfund]')`))) fail('Defer it does not show the exchange fund');
+await p.eval(`document.querySelector('[data-strat=xfund]').scrollIntoView({block:'center'})`); await sleep(300);
+await p.clickSel('[data-strat=xfund]'); await sleep(700);
+if (!(await p.eval(`!document.querySelector('#drawer').hidden && /721/.test(document.querySelector('#drawer').innerText)`))) fail('exchange fund drawer missing its source');
+const bx2 = await p.eval(`(()=>{const r=document.querySelector('.brand').getBoundingClientRect();return [r.left+20,r.top+r.height/2]})()`);
+await p.eval(`scrollTo(0,0)`); await sleep(200); await p.click(bx2[0], bx2[1]); await sleep(700);
+if (!(await p.eval(`document.querySelector('#drawer').hidden`))) fail('exchange fund drawer did not close on an outside click');
 // typed amounts
 const nums = await p.eval(`JSON.stringify([num('$4,000,000'),num('abc'),num(''),num(' 1,250 ')])`);
 if (nums !== '[4000000,0,0,1250]') fail('num():', nums);
