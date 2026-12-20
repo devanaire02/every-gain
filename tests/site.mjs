@@ -77,7 +77,7 @@ const ncards = await p.eval(`document.querySelectorAll('#tab-habits [data-habit]
 if (ncards < 10) fail('habits tab has', ncards, 'cards');
 await p.eval(`document.querySelector('[data-habit=muni]').click()`); await sleep(600);
 if (!(await p.eval(`!document.querySelector('#drawer').hidden && /Pub-101|Publication 101/.test(document.querySelector('#drawer').innerText)`))) fail('muni card drawer missing or unsourced');
-const bx = await p.eval(`(()=>{const r=document.querySelector('.brand').getBoundingClientRect();return [r.left+20,r.top+r.height/2]})()`); await p.click(bx[0], bx[1]); await sleep(600);
+const bx = await p.eval(`(()=>{const r=document.querySelector('#foot-src').getBoundingClientRect();return [r.left+20,r.top+r.height/2]})()`); await p.click(bx[0], bx[1]); await sleep(600);
 if (!(await p.eval(`document.querySelector('#drawer').hidden`))) fail('a click outside did not close the drawer');
 await p.eval(`(()=>{const o=document.querySelector('#in-other');o.value='300,000';o.dispatchEvent(new Event('input',{bubbles:true}))})()`);
 // Five endings: "Defer it" shows the exchange fund; its drawer opens and closes on a real outside click
@@ -87,9 +87,25 @@ if (!(await p.eval(`!!document.querySelector('#end-cards [data-strat=xfund]')`))
 await p.eval(`document.querySelector('[data-strat=xfund]').scrollIntoView({block:'center'})`); await sleep(300);
 await p.clickSel('[data-strat=xfund]'); await sleep(700);
 if (!(await p.eval(`!document.querySelector('#drawer').hidden && /721/.test(document.querySelector('#drawer').innerText)`))) fail('exchange fund drawer missing its source');
-const bx2 = await p.eval(`(()=>{const r=document.querySelector('.brand').getBoundingClientRect();return [r.left+20,r.top+r.height/2]})()`);
+const bx2 = await p.eval(`(()=>{const r=document.querySelector('#foot-src').getBoundingClientRect();return [r.left+20,r.top+r.height/2]})()`);
 await p.eval(`scrollTo(0,0)`); await sleep(200); await p.click(bx2[0], bx2[1]); await sleep(700);
 if (!(await p.eval(`document.querySelector('#drawer').hidden`))) fail('exchange fund drawer did not close on an outside click');
+// The A.A.I. logo and name go back to this tool's start: first tab, top, Present off, inputs kept
+await p.eval(`go('stock');scrollTo(0,600)`); await sleep(400); await p.clickSel('#btn-present'); await sleep(500);
+await p.eval(`(()=>{const o=document.querySelector('#in-other');o.value='123,456';o.dispatchEvent(new Event('input',{bubbles:true}))})()`); await sleep(200);
+const hb = await p.eval(`(()=>{const h=document.querySelector('#home');if(!h)return null;h.scrollIntoView({block:'nearest'});const r=h.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()`);
+if (!hb) fail('no #home control in the header'); else {
+  await p.click(hb[0], hb[1]); await sleep(900);
+  const st = await p.eval(`({present:state.present,tab:state.tab,first:TABS[0].id,y:scrollY,other:document.querySelector('#in-other').value,tag:document.querySelector('#home').tagName,label:document.querySelector('#home').getAttribute('aria-label'),cur:getComputedStyle(document.querySelector('#home')).cursor})`);
+  if (st.present) fail('logo click did not leave Present');
+  if (st.tab !== st.first) fail('logo click went to', st.tab);
+  if (st.y > 2) fail('logo click did not scroll to the top');
+  if (st.other !== '123,456') fail('logo click reset the inputs:', st.other);
+  if (st.tag !== 'BUTTON' && st.tag !== 'A') fail('home control is not a button or link');
+  if (!/start/i.test(st.label || '')) fail('home control has no clear label');
+  if (st.cur !== 'pointer') fail('home control cursor is', st.cur);
+}
+await p.eval(`(()=>{const o=document.querySelector('#in-other');o.value='300,000';o.dispatchEvent(new Event('input',{bubbles:true}))})()`);
 // One stock: staged over 5 years costs no more than one year; NUA beats the IRA path at $1M / $100K
 await p.eval(`go('stock')`); await sleep(500);
 await p.eval(`(()=>{const r=document.querySelector('#stg-years');r.value=5;r.dispatchEvent(new Event('input',{bubbles:true}))})()`); await sleep(300);

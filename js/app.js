@@ -156,8 +156,13 @@ function drawSeal() { // the A.A.I. mark: three rings of fine line
     return '<path d="' + d + '"/>';
   }).join('');
 }
+function goHome() { // the A.A.I. logo and name: back to this tool's start; the inputs stay as they are
+  if (state.present) present(false);
+  closeDrawer(); go(TABS[0].id); scrollTo(0, 0);
+}
 function boot() {
   drawSeal();
+  $('#home').addEventListener('click', goHome);
   state.year = figYear();
   var nav = $('#tabs'), page = $('#page');
   TABS.forEach(function (t) {

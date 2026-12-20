@@ -177,3 +177,4 @@ body.printing .tab{display:flex;min-height:0}
 @media (max-width:1250px){.top{gap:.55rem;padding-left:1.1rem;padding-right:1.1rem}#tabs{gap:.55rem}#tabs button{font-size:.76rem}.brand .wm{font-size:.7rem;letter-spacing:.08em}.seg button{padding:.38rem .45rem;font-size:.74rem}.btn{padding:.4rem .55rem;font-size:.76rem}}
 
 .onyxcard .stq{display:block;margin-top:.55rem;color:#f5f0e2}.onyxcard .stq b{font-weight:600}
+#home{display:flex;align-items:center;gap:.9rem;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}#home:focus-visible{outline:1px solid var(--goldO);outline-offset:6px}
