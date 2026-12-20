@@ -37,3 +37,22 @@ test('a failed pull leaves the built-in figures', async () => {
   const g = fresh(); const changed = await g.figPull(async () => { throw new Error('blocked'); });
   assert.equal(changed, false); assert.equal(g.FIG[2026].MFJ.cg0, 98900);
 });
+const cg = (over = {}) => Object.assign(JSON.parse(JSON.stringify(globalThis.CG[2027])), { extra: 1 }, over);
+test('strategy limits checked more recently replace the built-in ones', () => {
+  const g = fresh(); const v = cg({ lastVerified: '2026-12-30' }); v.qsbs.cap = 15500000;
+  assert.equal(g.cgMerge({ years: { 2027: v } }), true); assert.equal(g.CG[2027].qsbs.cap, 15500000); assert.equal(g.CG[2027].extra, undefined);
+});
+test('strategy limits checked earlier, missing a field, or with markup are ignored', () => {
+  const g = fresh();
+  const old = cg({ lastVerified: '2026-01-01' }); old.qsbs.cap = 1;
+  const gap = cg({ lastVerified: '2026-12-30' }); delete gap.oz.step5;
+  assert.equal(g.cgMerge({ years: { 2027: old } }), false);
+  assert.equal(g.cgMerge({ years: { 2027: gap } }), false);
+  assert.equal(g.cgMerge({ years: { 2027: cg({ lastVerified: '2026-12-30', source: '<b>' }) } }), false);
+  assert.equal(g.CG[2027].qsbs.cap, 15480000); assert.equal(g.CG[2027].oz.step5, 0.10);
+});
+test('the pull reads strategy-limits.json', async () => {
+  const g = fresh(); const seen = [];
+  await g.figPull(async u => { seen.push(u); return { ok: false }; });
+  assert.ok(seen.some(u => /figures\/strategy-limits\.json$/.test(u)));
+});

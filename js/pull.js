@@ -1,13 +1,15 @@
 /* ---------- Newer figures ----------
    Each December, after review, next year's figures are published in the shared figures repository
-   (limits.json: brackets, deductions, gain thresholds, giving; figures.json: the annual gift exclusion).
+   (limits.json: brackets, deductions, gain thresholds, giving; figures.json: the annual gift exclusion;
+   strategy-limits.json: small business stock caps and Opportunity Zone step-ups).
    On opening, the page reads them. A year there replaces the built-in one only if it was checked at least as
    recently, and a new year joins the year switch. The last good copy is kept in the browser, so the page still
    opens with it if the files can't be reached. Anything that fails the checks is ignored. */
-var FIG_KEYS = { limits: 'aai_cg_limits_v1', gift: 'aai_cg_gift_v1' };
+var FIG_KEYS = { limits: 'aai_cg_limits_v1', gift: 'aai_cg_gift_v1', strat: 'aai_cg_strat_v1' };
 var FIG_URLS = {
   limits: ['https://devanaire02.github.io/figures/limits.json', 'https://raw.githubusercontent.com/devanaire02/figures/main/limits.json'],
-  gift: ['https://devanaire02.github.io/figures/figures.json', 'https://raw.githubusercontent.com/devanaire02/figures/main/figures.json']
+  gift: ['https://devanaire02.github.io/figures/figures.json', 'https://raw.githubusercontent.com/devanaire02/figures/main/figures.json'],
+  strat: ['https://devanaire02.github.io/figures/strategy-limits.json', 'https://raw.githubusercontent.com/devanaire02/figures/main/strategy-limits.json']
 };
 var FIG_READ = ['source', 'lastVerified', 'docs', 'MFJ', 'S', 'giving']; // the parts of limits.json this page uses
 function figLatest() { return Math.max.apply(null, Object.keys(FIG).map(Number)); }
@@ -53,6 +55,21 @@ function giftMerge(f) {
   });
   return changed;
 }
+function cgMerge(f) { // strategy-limits.json: small business stock caps, Opportunity Zone step-ups
+  var changed = false;
+  if (!f || typeof f !== 'object' || !f.years || typeof f.years !== 'object') return false;
+  Object.keys(f.years).forEach(function (k) {
+    var y = +k, v = f.years[k], cur = CG[y], ref = CG[y] || CG[Math.max.apply(null, Object.keys(CG).map(Number))];
+    var shape = { qsbs: ref.qsbs, oz: ref.oz };
+    if (!/^\d{4}$/.test(k) || y < 2020 || y > 2100 || !v || typeof v !== 'object') return;
+    if (typeof v.source !== 'string' || v.source.length > 600 || /[<>]/.test(v.source) || !/^\d{4}-\d{2}-\d{2}$/.test(v.lastVerified || '')) return;
+    if (!figFits(shape, v) || (cur && v.lastVerified < cur.lastVerified)) return;
+    var next = figPick(shape, v); next.source = v.source; next.lastVerified = v.lastVerified;
+    if (cur && JSON.stringify(next) === JSON.stringify(cur)) return;
+    CG[y] = next; changed = true;
+  });
+  return changed;
+}
 function figYear(now) {
   var ys = Object.keys(FIG).map(Number).sort(function (a, b) { return a - b; }), y = (now || new Date()).getFullYear();
   return ys.filter(function (x) { return x <= y; }).pop() || ys[0];
@@ -60,17 +77,18 @@ function figYear(now) {
 function figStore() { try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch (e) { return null; } }
 (function () { var s = figStore(); if (!s) return;
   try { figMerge(JSON.parse(s.getItem(FIG_KEYS.limits) || 'null')); } catch (e) {}
-  try { giftMerge(JSON.parse(s.getItem(FIG_KEYS.gift) || 'null')); } catch (e) {} })();
+  try { giftMerge(JSON.parse(s.getItem(FIG_KEYS.gift) || 'null')); } catch (e) {}
+  try { cgMerge(JSON.parse(s.getItem(FIG_KEYS.strat) || 'null')); } catch (e) {} })();
 async function figPull(fetchFn) {
   var get = fetchFn || (typeof fetch !== 'undefined' ? fetch : null), changed = false;
   if (!get) return false;
-  for (var which of ['limits', 'gift']) {
+  for (var which of ['limits', 'gift', 'strat']) {
     for (var u of FIG_URLS[which]) {
       try {
         var r = await get(u, { cache: 'no-cache' }); if (!r || !r.ok) continue;
         var t = await r.text(), f = JSON.parse(t); if (!f || !f.years) continue;
         var s = figStore(); if (s) try { s.setItem(FIG_KEYS[which], t); } catch (e) {}
-        changed = (which === 'limits' ? figMerge(f) : giftMerge(f)) || changed; break;
+        changed = (which === 'limits' ? figMerge(f) : which === 'gift' ? giftMerge(f) : cgMerge(f)) || changed; break;
       } catch (e) {}
     }
   }

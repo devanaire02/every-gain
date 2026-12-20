@@ -32,12 +32,14 @@ steps through The decision, Five endings and One stock. Printing draws every tab
 ## Figures and the December update
 
 On opening, the page reads `limits.json` (brackets, deductions, gain thresholds, giving rules) and
-`figures.json` (annual gift exclusion) from `devanaire02.github.io/figures/`, falling back to
+`figures.json` (annual gift exclusion) and `strategy-limits.json` (small business stock caps, Opportunity Zone
+step-ups) from `devanaire02.github.io/figures/`, falling back to
 `raw.githubusercontent.com`. A published year replaces the built-in one only if it was checked at least as
 recently; a new year joins the year switch. Anything that fails the shape checks is ignored. The last good copy
 is kept in the browser, and the built-in figures are used if the files can't be reached. The December figures
-task updates those files each year, so this page needs no edit for new brackets. The QSBS cap, Opportunity
-Zone figures and the What's timely list are in `js/figures.js` and are updated by hand.
+task updates those files each year, so this page needs no edit for new brackets. The December task updates
+`strategy-limits.json` too (built-in copy in `js/figures.js`). Only the What's timely list in `js/figures.js` is
+updated by hand.
 
 Tax figures are estimates for illustration: federal brackets, 0/15/20% gain rates, the 3.8% net investment income
 tax and a flat state rate (Illinois 4.95%; California and New York top rates as reference points).

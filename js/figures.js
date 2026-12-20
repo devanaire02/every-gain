@@ -2,7 +2,7 @@
    One block, keyed by tax year. Each year carries its sources and the date it was last checked.
    FIG has the same shape as limits.json in devanaire02/figures (brackets, standard deduction, 0% and 15% gain
    thresholds, charitable floor) plus the annual gift exclusion from figures.json; js/pull.js replaces a year here
-   with the published one when that was checked more recently. CG holds figures this page keeps itself. */
+   with the published one when that was checked more recently. CG holds the strategy limits (small business stock, Opportunity Zones); newer ones come from strategy-limits.json. */
 var FIG = {
   2026: {
     source: 'IRS Rev. Proc. 2025-32; P.L. 119-21',
