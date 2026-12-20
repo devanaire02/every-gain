@@ -88,9 +88,9 @@
     var pD = el('path', { d: path(gD), fill: 'none', stroke: 'var(--goldL)', 'stroke-width': 3 }, svg);
     var p1 = el('path', { d: path(g1), fill: 'none', stroke: '#8a8478', 'stroke-width': 2.4, 'stroke-dasharray': '7 5' }, svg);
     el('text', { x: X(yrs) + 12, y: Y(endD) + 5, 'font-size': 15, fill: 'var(--gold)' }, svg, 'Spread out: ' + short(endD));
-    el('text', { x: X(yrs) + 12, y: Y(endD) + 24, 'font-size': 12.5, fill: 'var(--mute)' }, svg, (gD * 100).toFixed(1) + '% a year, annualized');
+    el('text', { x: X(yrs) + 12, y: Y(endD) + 24, 'font-size': 12.5, fill: 'var(--mute)' }, svg, (gD * 100).toFixed(1) + '% annualized');
     el('text', { x: X(yrs) + 12, y: Y(end1) + 5, 'font-size': 15, fill: '#5f5a50' }, svg, 'One stock: ' + short(end1));
-    el('text', { x: X(yrs) + 12, y: Y(end1) + 24, 'font-size': 12.5, fill: 'var(--mute)' }, svg, (g1 * 100).toFixed(1) + '% a year, annualized');
+    el('text', { x: X(yrs) + 12, y: Y(end1) + 24, 'font-size': 12.5, fill: 'var(--mute)' }, svg, (g1 * 100).toFixed(1) + '% annualized');
     if (!REDUCED && shown !== Infinity) [pD, p1].forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = p === p1 ? '' : L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 1.6s var(--ease)'; p.style.strokeDashoffset = 0; });
   }
   registerTab({
@@ -108,7 +108,7 @@
           '<div class="key"><span><i style="background:var(--basis)"></i>What you paid (basis)</span><span><i style="background:var(--goldL)"></i>Gain: yours</span><span><i style="background:var(--cuL)"></i>Federal tax</span><span><i style="background:var(--st)"></i>State tax</span><span><i style="border:1.5px dashed #8a8478;height:.6em"></i>Tax put off or never owed</span></div>' +
           '<section class="drag" id="dec-drag-sec"><div class="eyebrow" style="margin-top:3.4rem">Why it matters</div><h2>Same average return, a <em>different ride.</em></h2>' +
           '<p class="lead">A single stock swings more than a spread-out portfolio. Even when both average the same return, the bumpier one compounds slower: roughly, the annualized return is the average return minus half the volatility squared.</p>' +
-          '<label class="vol">One stock\'s yearly swings (volatility) <input type="range" id="dec-vol" min="20" max="60" step="5" value="35"> <b id="dec-vol-v">35%</b> <span class="note">· spread out: 16% · both average 9% a year</span></label>' +
+          '<label class="vol">One stock\'s yearly swings (volatility) <input type="range" id="dec-vol" min="20" max="60" step="5" value="35"> <b id="dec-vol-v">35%</b> <span class="note">· spread out: 16% · both have the same 9% average yearly return</span></label>' +
           '<div id="dec-drag"></div>' +
           '<p class="note" style="margin-top:1rem;max-width:80ch">Single stocks can do far worse than a slower path: of every company in the Russell 3000 from 1980 to 2020, 44% fell 70% from their peak and did not recover (J.P. Morgan, "The Agony & the Ecstasy", 2021). And about 4% of U.S. stocks account for all the market\'s net wealth creation since 1926 (Bessembinder, 2018). An illustration, not a forecast.</p></section>';
         sec.dataset.built = 1;
