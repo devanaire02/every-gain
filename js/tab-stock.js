@@ -86,7 +86,7 @@
     beats: DOTS.map(function (d) { return d.t + ': ' + d.head.charAt(0).toLowerCase() + d.head.slice(1) + '.'; }),
     draw: function (sec, s, shown) {
       if (!sec.dataset.built) {
-        sec.innerHTML = '<div class="eyebrow">One stock</div><h2>With one stock, <em>time</em> is the lever.</h2>' +
+        sec.innerHTML = '<div class="kicker">One stock</div><h2>With one stock, <b>time</b> is the lever.</h2>' +
           '<p class="lead">Most of the rules that shrink the tax are clocks: a year and a day, the next tax year, three to five years, seven, ten, a lifetime. Choose a point on the line to see what it is worth on your position.</p>' +
           '<div class="clockrow"><div id="stk-clock"></div><div class="onyxcard" id="stk-detail"></div></div>' +
           '<section class="split2"><div><div class="eyebrow">Selling in stages</div><h3 class="h3">The same sale, over more tax years</h3>' +

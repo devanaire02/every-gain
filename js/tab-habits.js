@@ -59,7 +59,7 @@
     id: 'habits', label: 'Everyday habits', beats: ['Everyday habits: keep more of every gain, every year.'],
     draw: function (sec, s) {
       if (!sec.dataset.built) {
-        sec.innerHTML = '<div class="eyebrow">Everyday habits</div><h2>Small habits, <em>every year.</em></h2>' +
+        sec.innerHTML = '<div class="kicker">Everyday habits</div><h2>Small habits, every year.</h2>' +
           '<p class="lead">Before any big decision, the everyday choices keep more of every gain. Each number below uses your inputs and the ' + s.year + ' figures. Click a card for the detail.</p><div class="cards" id="hab-cards"></div>';
         sec.dataset.built = 1;
         var box = sec.querySelector('#hab-cards');

@@ -61,7 +61,7 @@
     beats: ['Five ways a gain can end: each trades tax, time and risk differently.'].concat(ENDINGS.map(function (e) { return e.name + ': ' + e.line.charAt(0).toLowerCase() + e.line.slice(1); })),
     draw: function (sec, s, shown) {
       if (!sec.dataset.built) {
-        sec.innerHTML = '<div class="eyebrow">Five endings · ' + STRATS.length + ' strategies</div><h2>Five ways a gain can <em>end.</em></h2>' +
+        sec.innerHTML = '<div class="kicker">Five endings · ' + STRATS.length + ' strategies</div><h2>Five ways a gain can end.</h2>' +
           '<p class="lead">Every strategy ends a gain in one of five ways. Choose one to see its strategies, each with its own timeline for when the tax comes due. Click a strategy for the detail with your numbers.</p>' +
           '<div class="lanes" id="end-lanes"></div><div id="end-cards"></div>' +
           '<div class="also"><div><div class="eyebrow">Also worth knowing</div><ul>' + POINTERS.map(function (p) { return '<li><b>' + p[0] + '.</b> ' + p[1] + ' <span class="src">' + (/^https/.test(p[2]) ? '<a href="' + p[2] + '" target="_blank" rel="noopener">Open →</a>' : p[2]) + '</span></li>'; }).join('') + '</ul></div>' +

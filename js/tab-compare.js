@@ -15,7 +15,7 @@
     id: 'compare', label: 'Side by side', beats: ['Every strategy side by side.'],
     draw: function (sec) {
       if (!sec.dataset.built) {
-        sec.innerHTML = '<div class="eyebrow">Side by side · ' + STRATS.length + ' strategies</div><h2>Every strategy, <em>side by side.</em></h2>' +
+        sec.innerHTML = '<div class="kicker">Side by side · ' + STRATS.length + ' strategies</div><h2>Every strategy in one table.</h2>' +
           '<p class="lead">Filter by what matters most. Click a row for how it works, your numbers and the sources.</p>' +
           '<div class="chips">' + CHIPS.map(function (c) { return '<button type="button" class="chip" data-chip="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
           '<div class="tablewrap"><table id="cmp-table"><thead><tr>' + COLS.map(function (c, i) { return '<th data-col="' + i + '">' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody></tbody></table></div>';

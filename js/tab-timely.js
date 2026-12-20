@@ -4,7 +4,7 @@ registerTab({
   draw: function (sec, s) {
     var y = TIMELY[s.year] ? s.year : Math.max.apply(null, Object.keys(TIMELY).map(Number));
     var items = TIMELY[y], f = FIG[s.year] || FIG[y];
-    sec.innerHTML = '<div class="eyebrow">What&rsquo;s timely · ' + y + '</div><h2>What changes, and <em>when.</em></h2>' +
+    sec.innerHTML = '<div class="kicker">What&rsquo;s timely · ' + y + '</div><h2>What changes, and when.</h2>' +
       '<p class="lead">Dates and rules that matter in ' + y + '. Switch the year at the top to see ' + (y === 2026 ? '2027' : '2026') + '.</p>' +
       '<ol class="timely">' + items.map(function (it) {
         var t = typeof it.text === 'function' ? it.text(y, s.fs) : it.text;
