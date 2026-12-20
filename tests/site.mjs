@@ -81,6 +81,19 @@ const [st5, st1] = JSON.parse(stg); if (!(st5 > 0 && st5 <= st1)) fail('staged 5
 await p.eval(`(()=>{for(const [id,v] of [['#nua-value','1,000,000'],['#nua-basis','100,000']]){const e=document.querySelector(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}})()`); await sleep(300);
 const nu = await p.eval(`JSON.stringify([+document.querySelector('#nua-out').dataset.nua,+document.querySelector('#nua-out').dataset.ira])`);
 const [nN, nI] = JSON.parse(nu); if (!(nN > 0 && nN < nI)) fail('NUA path', nN, 'not below IRA path', nI);
+// What's timely: 2026 vs 2027 lists and the 0% threshold; Side by side filters
+await p.eval(`go('timely')`); await sleep(400);
+const t26 = await p.eval(`document.querySelector('#tab-timely').innerText`);
+await p.eval(`document.querySelector('#years [data-year="2027"]').click()`); await sleep(400);
+const t27 = await p.eval(`document.querySelector('#tab-timely').innerText`);
+if (!t26.includes('$98,900') || !t27.includes('$102,100') || t26 === t27) fail('timely list does not follow the year switch');
+await p.eval(`document.querySelector('#years [data-year="2026"]').click()`); await sleep(300);
+await p.eval(`go('compare')`); await sleep(400);
+const allRows = await p.eval(`document.querySelectorAll('#cmp-table tbody tr[data-strat]').length`);
+await p.eval(`document.querySelector('[data-chip=give]').click()`); await sleep(300);
+const giveRows = await p.eval(`[...document.querySelectorAll('#cmp-table tbody tr[data-strat]')].filter(r=>!r.hidden).length`);
+if (!(allRows >= 18 && giveRows > 0 && giveRows < allRows)) fail('compare filter: all', allRows, 'give', giveRows);
+await p.eval(`document.querySelector('[data-chip=all]').click()`);
 // typed amounts
 const nums = await p.eval(`JSON.stringify([num('$4,000,000'),num('abc'),num(''),num(' 1,250 ')])`);
 if (nums !== '[4000000,0,0,1250]') fail('num():', nums);

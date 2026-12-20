@@ -35,6 +35,7 @@
       (st.link ? '<p><a href="' + st.link[0] + '" target="_blank" rel="noopener">' + st.link[1] + ' →</a></p>' : '') +
       (st.cite.length ? '<h4>Sources</h4><p class="src">' + st.cite.join('; ') + '</p>' : '');
   }
+  window.stratDrawer = drawerHTML; // Side by side opens the same detail
   function renderCards(sec) {
     var box = sec.querySelector('#end-cards'), e = ENDINGS.filter(function (x) { return x.id === picked; })[0];
     box.innerHTML = '';

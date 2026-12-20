@@ -45,3 +45,37 @@ var LAW = {
 };
 var RATES = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
 /* =========================================================== */
+
+/* ---------- What's timely ----------
+   Dated items by year. `text` may be a function of (year, filing status) to read that year's figures.
+   Checked Dec 19, 2026. */
+var TIMELY = {
+  2026: [
+    { when: 'December 31, 2026', t: 'Gains put off in Opportunity Zone funds come due',
+      text: 'Gains invested in Opportunity Zone funds under the original rules are included in income on December 31, 2026, and taxed on the 2026 return, whether or not the fund is sold. A 2026 investment defers nothing.',
+      cite: 'IRC §1400Z-2(b)(1)' },
+    { when: 'New for 2026', t: 'Charitable deductions: a floor and a cap',
+      text: 'Itemized charitable deductions now count only above 0.5% of adjusted gross income, and for the 37% bracket are worth at most 35 cents on the dollar. Non-itemizers can deduct up to $1,000 ($2,000 married) of cash gifts.',
+      cite: 'IRC §170 as amended by P.L. 119-21' },
+    { when: 'By December 31', t: 'Year-end trades',
+      text: function (y, fs) { var f = FIG[y][fs]; return 'Losses to harvest and gains to take must trade by December 31. In ' + y + ', long-term gains are taxed at 0% up to ' + money(f.cg0) + ' of taxable income and at 15% up to ' + money(f.cg15) + ' (' + (fs === 'MFJ' ? 'married filing jointly' : 'single') + ').'; },
+      cite: 'IRC §1(h); Rev. Proc. 2025-32' },
+    { when: 'Stock issued after July 4, 2025', t: 'Qualified small business stock: new tiers',
+      text: 'Newer stock can exclude 50% of the gain after three years, 75% after four and 100% after five, with a $15 million cap. The first partial exclusions arrive in July 2028.',
+      cite: 'IRC §1202 as amended by P.L. 119-21 §70431' }
+  ],
+  2027: [
+    { when: 'From January 1, 2027', t: 'Opportunity Zones, the new rules',
+      text: 'Gains invested from 2027 are put off five years, then 10% is excused (30% for rural funds). New zones apply from January 1, 2027 through December 31, 2036. Hold ten years and the fund\'s own growth is free of tax.',
+      cite: 'IRC §1400Z-2 as amended by P.L. 119-21 §70421; IRS Notice 2026-67' },
+    { when: '2027', t: 'Qualified small business stock cap rises',
+      text: 'The per-issuer cap for stock issued after July 4, 2025 rises to $15.48 million, and the gross-assets limit to $77.39 million.',
+      cite: 'Rev. Proc. 2026-35 §3.42' },
+    { when: '2027', t: 'New gain thresholds',
+      text: function (y, fs) { var f = FIG[y][fs]; return 'Long-term gains are taxed at 0% up to ' + money(f.cg0) + ' of taxable income and at 15% up to ' + money(f.cg15) + ' (' + (fs === 'MFJ' ? 'married filing jointly' : 'single') + '). The 3.8% tax still starts at $250,000 ($200,000 single): those thresholds are not indexed.'; },
+      cite: 'Rev. Proc. 2026-35; IRC §1411' },
+    { when: '2027', t: 'Gifts: a higher annual exclusion',
+      text: function (y) { return 'Each person can give up to ' + money(FIG[y].gift.annual) + ' per recipient in ' + y + ' without filing a gift tax return; gifts of appreciated shares carry your cost with them.'; },
+      cite: 'Rev. Proc. 2026-35; IRC §2503(b), §1015' }
+  ]
+};

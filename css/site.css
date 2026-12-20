@@ -133,3 +133,23 @@ body.presenting .foot{padding-bottom:5rem}
 .totals .note{margin-top:.8rem}
 .row.lt{color:var(--ink2);border-bottom-color:var(--rule)}.row.lt input{color:var(--ink);font-size:1.3rem}
 .box p.note{font-size:.82rem;color:var(--mute);line-height:1.45}
+/* Side by side */
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.8rem 0 1.2rem}
+.chip{background:none;border:1px solid var(--rule);color:var(--ink2);padding:.5rem .95rem;font-size:.9rem}
+.chip:hover{border-color:#cdbf9f}.chip[aria-pressed=true]{background:var(--onyx);border-color:var(--onyx);color:#fff}
+.tablewrap{overflow-x:auto}
+#cmp-table{width:100%;border-collapse:collapse;font-size:.95rem}
+#cmp-table th{text-align:left;font-weight:500;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:.7rem .8rem;border-bottom:1px solid var(--ink)}
+#cmp-table td{padding:.8rem;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45;color:var(--ink2)}
+#cmp-table td[data-col="0"]{font-family:var(--serif);font-size:1.12rem;color:var(--ink);white-space:nowrap}
+#cmp-table tr[data-strat]{cursor:pointer}#cmp-table tr[data-strat]:focus{outline:1px solid var(--goldL)}
+#cmp-table .hov{background:#f6efdf}
+#cmp-table tr.band td{background:#efe8d8;padding:.6rem .8rem;color:var(--ink)}#cmp-table tr.band b{font-family:var(--serif);font-weight:400;font-size:1.15rem;margin-right:.6rem}#cmp-table tr.band span{font-size:.88rem;color:var(--mute)}
+/* What's timely */
+.timely{list-style:none;padding:0;margin-top:2rem;border-top:1px solid var(--ink)}
+.timely li{display:grid;grid-template-columns:clamp(160px,16vw,240px) 1fr;gap:2rem;padding:1.5rem 0;border-bottom:1px solid var(--rule)}
+.timely .when{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);padding-top:.6rem}
+.timely p{font-size:1.02rem;line-height:1.55;color:var(--ink2);max-width:70ch;margin-top:.4rem}.timely p.note{font-size:.82rem;color:var(--mute)}
+.related{margin-top:3rem}.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:1rem}
+.rel a{display:flex;flex-direction:column;gap:.35rem;border:1px solid var(--rule);padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:background .3s var(--ease)}
+.rel a:hover{background:#fbf6ea}.rel b{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--gold)}.rel span{font-size:.9rem;color:var(--ink2)}
