@@ -73,6 +73,14 @@ if (!(await p.eval(`!document.querySelector('#drawer').hidden && /721/.test(docu
 const bx2 = await p.eval(`(()=>{const r=document.querySelector('.brand').getBoundingClientRect();return [r.left+20,r.top+r.height/2]})()`);
 await p.eval(`scrollTo(0,0)`); await sleep(200); await p.click(bx2[0], bx2[1]); await sleep(700);
 if (!(await p.eval(`document.querySelector('#drawer').hidden`))) fail('exchange fund drawer did not close on an outside click');
+// One stock: staged over 5 years costs no more than one year; NUA beats the IRA path at $1M / $100K
+await p.eval(`go('stock')`); await sleep(500);
+await p.eval(`(()=>{const r=document.querySelector('#stg-years');r.value=5;r.dispatchEvent(new Event('input',{bubbles:true}))})()`); await sleep(300);
+const stg = await p.eval(`JSON.stringify([+document.querySelector('#stg-out').dataset.total,+document.querySelector('#stg-out').dataset.one])`);
+const [st5, st1] = JSON.parse(stg); if (!(st5 > 0 && st5 <= st1)) fail('staged 5 years', st5, 'vs one year', st1);
+await p.eval(`(()=>{for(const [id,v] of [['#nua-value','1,000,000'],['#nua-basis','100,000']]){const e=document.querySelector(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}})()`); await sleep(300);
+const nu = await p.eval(`JSON.stringify([+document.querySelector('#nua-out').dataset.nua,+document.querySelector('#nua-out').dataset.ira])`);
+const [nN, nI] = JSON.parse(nu); if (!(nN > 0 && nN < nI)) fail('NUA path', nN, 'not below IRA path', nI);
 // typed amounts
 const nums = await p.eval(`JSON.stringify([num('$4,000,000'),num('abc'),num(''),num(' 1,250 ')])`);
 if (nums !== '[4000000,0,0,1250]') fail('num():', nums);
