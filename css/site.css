@@ -172,3 +172,4 @@ body.printing .tab{display:flex;min-height:0}
 .related{margin-top:3rem}.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:1rem}
 .rel a{display:flex;flex-direction:column;gap:.35rem;border:1px solid var(--rule);padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:background .3s var(--ease)}
 .rel a:hover{background:#fbf6ea}.rel b{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--gold)}.rel span{font-size:.9rem;color:var(--ink2)}
+@media (max-width:1250px){.top{gap:.55rem;padding-left:1.1rem;padding-right:1.1rem}#tabs{gap:.55rem}#tabs button{font-size:.76rem}.brand .wm{font-size:.7rem;letter-spacing:.08em}.seg button{padding:.38rem .45rem;font-size:.74rem}.btn{padding:.4rem .55rem;font-size:.76rem}}
