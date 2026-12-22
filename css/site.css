@@ -178,3 +178,10 @@ body.printing .tab{display:flex;min-height:0}
 
 .onyxcard .stq{display:block;margin-top:.55rem;color:#f5f0e2}.onyxcard .stq b{font-weight:600}
 #home{display:flex;align-items:center;gap:.9rem;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}#home:focus-visible{outline:1px solid var(--goldO);outline-offset:6px}
+/* back to the page that opens every tool */
+.alltools{display:inline-flex;align-items:center;gap:.55rem;flex:none;margin-right:auto;padding:.6rem .95rem .6rem .85rem;border:1px solid rgba(220,188,124,.38);font:400 .92rem/1.1 Archivo,sans-serif;font-stretch:100%;letter-spacing:0;text-transform:none;white-space:nowrap;text-decoration:none;color:rgba(255,253,248,.84);transition:color .25s,border-color .25s}
+.alltools::before{content:"";width:.45rem;height:.45rem;border:solid #dcbc7c;border-width:0 0 1.5px 1.5px;transform:rotate(45deg)}
+.alltools:hover{color:#fffdf8;border-color:#dcbc7c}.alltools:focus-visible{outline:1px solid #dcbc7c;outline-offset:4px}
+body.presenting .alltools,body.present .alltools{display:none}@media print{.alltools{display:none!important}}
+@media screen and (max-width:1900px){.top{column-gap:1.1rem}#tabs{gap:.4rem 1.05rem}}
+@media screen and (max-width:1400px){.top{column-gap:.7rem}#tabs{gap:.4rem .7rem}.brand .ri{display:none}.alltools{font-size:.84rem;padding:.5rem .75rem .5rem .65rem}}
