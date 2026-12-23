@@ -28,8 +28,11 @@ for (const [W, H, z] of SIZES) {
       return out.slice(0,3).join('; ')})()`);
     if (r) fail(at, id, r);
   }
-  const topH = await p.eval(`document.querySelector('.top').getBoundingClientRect().height`);
-  if (topH > 90) fail(at, 'top bar wraps (' + Math.round(topH) + 'px tall)');
+  // the top row matches the A.A.I. hub (4.6 of its own units tall); the tabs sit on one row of their own below it
+  const top = await p.eval(`(() => { const hu = Math.min(24, Math.max(13, Math.min(innerWidth / 100, innerHeight * 1.36 / 100))), h = document.getElementById('home').getBoundingClientRect(),
+    b = [...document.querySelectorAll('#tabs button')].map(e => e.getBoundingClientRect()).filter(r => r.width), t = document.querySelector('.top .tools').getBoundingClientRect();
+    return { row: Math.round(h.height / hu * 100) / 100, lines: new Set(b.map(r => Math.round(r.top))).size, toolsUp: t.bottom <= h.bottom + 1 }; })()`);
+  if (Math.abs(top.row - 4.6) > .05 || top.lines > 1 || !top.toolsUp) fail(at, 'top bar: ' + JSON.stringify(top));
   await p.eval(`go('decision')`); await sleep(400);
   const clash = await p.eval(`(()=>{const L=document.querySelectorAll('#dec-stage [data-label]');if(L.length<10)return 'no tagged labels found';const x=+document.querySelector('#dec-stage svg').dataset.chartLeft;return [...document.querySelectorAll('#dec-stage [data-label]')].filter(t=>t.getBoundingClientRect().right-document.querySelector('#dec-stage svg').getBoundingClientRect().left>x-6).map(t=>t.textContent).join('; ')})()`);
   if (clash) fail(at, 'labels run into the bars:', clash);
